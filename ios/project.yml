@@ -1,0 +1,59 @@
+# 用途：拍到苹果工程的唯一来源；Paidao.xcodeproj 由 xcodegen 生成，不进库（scripts/build-ios.sh）。
+name: Paidao
+options:
+  deploymentTarget: { iOS: "16.0" }
+settings:
+  base:
+    DEVELOPMENT_TEAM: YOUR_TEAM_ID
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"      # build-ios.sh passes the real ones
+    CURRENT_PROJECT_VERSION: "100"
+targets:
+  Paidao:
+    type: application
+    platform: iOS
+    sources:
+      - path: Paidao
+      - { path: web, type: folder, buildPhase: resources }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.joshlabs.paidao
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: 拍到
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleLocalizations: [zh-Hans]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIApplicationSceneManifest: # iOS 27 does not start an app without it
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Main
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UILaunchScreen: { UIColorName: Darkroom }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIViewControllerBasedStatusBarAppearance: true
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: 用来取景、拍照和录像。识别姿势在手机上做，画面不会上传。
+        NSMicrophoneUsageDescription: 录像时录下声音；打开「声音拍照」时听你的口令。声音不会上传。
+        NSPhotoLibraryAddUsageDescription: 把拍好的照片和视频存进你的相册。
+        NSPhotoLibraryUsageDescription: 在拍到里浏览、编辑你手机相册里的照片；删除拍到的照片时，把相册里的那一份也一起删掉。照片不会上传。
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+  PaidaoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: Paidao }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.joshlabs.paidao.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Paidao:
+    build: { targets: { Paidao: all, PaidaoTests: [test] } }
+    test: { targets: [PaidaoTests] }

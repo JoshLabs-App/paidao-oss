@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0d0d0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>拍到</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <main id="app">
+    <!-- the reference library: what to shoot and poses (optional; the app opens in the camera) -->
+    <section id="gallery" class="view paper">
+      <button class="nav-back" data-go="camera" aria-label="返回相机"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>相机</span></button>
+      <header class="mast">
+        <div class="mast-row">
+          <span class="kicker">Reference · 参考</span>
+          <button id="open-album" class="textlink">相册 <i>→</i></button>
+        </div>
+        <h1 class="wordmark"><span>拍到</span><b class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h3.2L9.2 5h5.6l1.5 2.5h3.2A1.5 1.5 0 0121 9v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V9a1.5 1.5 0 011.5-1.5z"/><circle cx="12" cy="13.2" r="3.6"/></svg></b></h1>
+      </header>
+      <nav id="shelves" class="shelves" role="tablist" aria-label="拍什么、运镜、摆姿势"></nav>
+      <nav id="cats" class="tabs" role="tablist" aria-label="姿势分类"></nav>
+      <div id="grid" class="plates"></div>
+      <footer class="colophon"><a id="get-app" class="textlink" href="paidao.apk" hidden>下载安卓 App</a><br>照片在你的手机里处理，不会上传；只有点「AI 修图」的模板时，那一张会传到云端修，修完不保存。<span id="ver"></span></footer>
+    </section>
+
+    <!-- one subject or one pose -->
+    <section id="detail" class="view paper">
+      <button class="nav-back" data-go="gallery" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>目录</span></button>
+      <figure class="plate-hero" id="d-hero"><img id="d-photo" alt=""><div id="d-figure" class="figure"></div><span class="ai-tag">AI 生成的示意照片</span><figcaption id="d-no"></figcaption></figure>
+      <article class="folio">
+        <h2 id="d-name"></h2>
+        <p id="d-desc" class="desc"></p>
+        <div id="d-body"></div>
+        <div class="actions" id="d-actions"></div>
+        <p class="fine" id="d-hint"></p>
+      </article>
+    </section>
+
+    <!-- camera -->
+    <section id="camera" class="view darkroom active">
+      <header class="cam-top">
+        <button class="glyph guided-only" id="cam-close" aria-label="退出参考，回到普通拍照"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <button class="textbtn plain-only cam-modules" id="cam-modules" aria-label="模块：姿势参考、AI 修图、证件照"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>模块</button>
+        <button class="textbtn plain-only" id="cam-set" aria-label="设置：取景辅助、照片、视频">设置</button>
+        <button class="cam-step film-only" id="cam-prev" aria-label="上一镜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="cam-title guided-only"><span id="cam-no"></span><b id="cam-name"></b></div>
+        <button class="cam-step film-only" id="cam-next" aria-label="下一镜"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="cam-tools">
+          <button class="textbtn" id="cam-ratio" aria-label="画幅">1:1</button>
+          <button class="textbtn" id="cam-hands" aria-label="快门：定时、间隔拍摄，声音、手势、笑容、自动拍照，快门声和静音">快门</button>
+          <button class="textbtn plain-only" id="cam-video" aria-label="视频：清晰度、每秒帧数、画质、录声音">720p</button>
+          <button class="textbtn" id="cam-pro" aria-label="专业：手动调曝光、快门速度、感光度、白平衡、对焦" aria-pressed="false" hidden>专业</button>
+          <button class="textbtn plain-only" id="cam-tune" aria-label="调色：滤镜数量、LUT、亮度、颜色、效果、曲线" hidden>调色</button>
+          <button class="glyph guided-only" id="cam-voice" aria-label="声音开关"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button>
+        </div>
+      </header>
+      <header id="tune-top" class="cam-top tune-top" hidden></header>
+      <div class="mat" id="mat">
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted autoplay></video>
+          <canvas id="view"></canvas>
+          <svg id="grid-lines" class="grid-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <canvas id="marks" class="marks" aria-hidden="true" hidden></canvas>
+          <canvas id="overlay"></canvas>
+          <div class="crop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div id="focus-mark" class="focus-mark" aria-hidden="true" hidden></div>
+          <div id="level" class="level" aria-hidden="true" hidden><i></i><i></i></div>
+          <canvas id="hist" class="ed-histo" width="256" height="128" aria-label="直方图" hidden></canvas>
+          <div id="cam-thumb" class="ref guided-only" role="button" aria-label="查看参考"></div>
+          <div id="rec-time" class="rec-time" hidden>00:00</div>
+          <div id="count" class="count" role="status" hidden></div>
+          <div id="after" class="after" hidden></div>
+          <div id="pro-slider" class="pro-slider" hidden></div>
+          <div id="flash"></div>
+        </div>
+      </div>
+      <div class="cam-ui">
+        <div class="direction"><span class="label guided-only" id="tip-label">指导</span><p id="tip"></p></div>
+        <div id="shotstrip" class="shotstrip" aria-label="分镜清单" hidden></div>
+        <div id="scene-row" class="pro-row" role="group" aria-label="场景：选一种拍法" hidden></div>
+        <div id="pro-row" class="pro-row" role="group" aria-label="专业：手动设置" hidden></div>
+        <div class="lens-row">
+          <button class="glyph" id="cam-light" aria-label="闪光灯" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3L6 13.5h5.2L10.5 21 18 10.5h-5.2z"/></svg></button>
+          <div id="zooms" class="zooms" aria-label="镜头"></div>
+        </div>
+        <div id="filters" class="filmstrip" aria-label="滤镜，长按置前"></div>
+        <div id="tune" class="tune" role="group" aria-label="调色" hidden></div>
+        <div class="cam-bottom">
+          <button id="cam-last" class="last empty" aria-label="相册"></button>
+          <div class="shutter-wrap">
+            <div id="modes" class="modes" role="tablist">
+              <button data-mode="photo" class="on">照片</button>
+              <button data-mode="video">视频</button>
+              <button data-mode="star">星空</button>
+              <button data-mode="lapse">延时</button>
+              <button data-mode="flow">流动</button>
+            </div>
+            <button id="shutter" aria-label="拍照"><svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="47"/><circle id="ring" class="ring" cx="50" cy="50" r="47"/><circle class="disc" cx="50" cy="50" r="38"/><rect class="rec-stop" x="37" y="37" width="26" height="26" rx="3"/><text id="score" x="50" y="59" text-anchor="middle">–</text><text id="drive" x="50" y="57" text-anchor="middle"></text></svg></button>
+          </div>
+          <button class="glyph" id="cam-flip" aria-label="换前后摄像头"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 01-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- one photo or video -->
+    <section id="result" class="view darkroom">
+      <header class="cam-top">
+        <button class="glyph" id="r-back" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="cam-title"><b id="r-info"></b></div>
+        <button class="glyph" id="r-delete" aria-label="删除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg></button>
+      </header>
+      <div class="r-media">
+        <canvas id="photo"></canvas>
+        <video id="r-video" playsinline controls loop hidden></video>
+      </div>
+      <p id="r-saved" class="saved"></p>
+      <div class="actions">
+        <button id="r-again" class="btn line light">继续拍</button>
+        <button id="r-edit" class="btn line light" hidden>编辑</button>
+        <button id="r-save" class="btn solid light">存到手机</button>
+      </div>
+    </section>
+
+    <!-- one photo, opened for editing: built by editor.js (预设 / 裁剪 / 编辑, like Lightroom) -->
+    <section id="edit" class="view darkroom"></section>
+
+    <!-- AI 修图 and 证件照: built by makeover.js -->
+    <section id="make" class="view darkroom"></section>
+
+    <!-- 拼图: built by collage.js -->
+    <section id="collage" class="view darkroom"></section>
+
+    <!-- 选片, one photo to keep out of many: built by keep.js -->
+    <section id="keep" class="view darkroom"></section>
+
+    <!-- one photo of the phone's own, large: built by phone.js -->
+    <section id="phone" class="view darkroom"></section>
+
+    <!-- 最近删除: filled by bin.js -->
+    <section id="bin" class="view paper">
+      <button class="nav-back" data-go="album" aria-label="返回相册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>相册</span></button>
+      <header class="mast slim">
+        <span class="kicker">Archive · 作品</span>
+        <h1 class="wordmark small"><span>最近删除</span></h1>
+      </header>
+      <p class="fine pad" id="bin-note"></p>
+      <div id="bin-tools" class="album-add">
+        <button id="bin-all" class="btn line">全部放回</button>
+        <button id="bin-clear" class="btn line">全部删掉</button>
+      </div>
+      <div id="bin-grid" class="archive"></div>
+    </section>
+
+    <!-- album -->
+    <section id="album" class="view paper">
+      <button class="nav-back" data-go="camera" aria-label="返回相机"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>相机</span></button>
+      <header class="mast slim">
+        <span class="kicker">Archive · 作品</span>
+        <h1 class="wordmark small"><span>相册</span></h1>
+      </header>
+      <div id="a-where" class="tabs" role="tablist" aria-label="看哪里的照片" hidden></div>
+      <!-- 手机相册, in the apps: built by phone.js -->
+      <div id="a-phone"></div>
+      <div class="album-add">
+        <button id="a-add" class="btn line">添加照片</button>
+        <button id="a-collage" class="btn line">拼图</button>
+        <button id="a-select" class="btn line">选择</button>
+        <input type="file" id="a-file" accept="image/*" multiple hidden>
+      </div>
+      <details class="album-more">
+        <summary class="switch"><span>保存设置</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+        <label class="switch"><span>拍完自动下载到手机</span><input type="checkbox" id="a-auto"><i></i></label>
+        <label class="switch"><span>留用的照片，同时存原图</span><input type="checkbox" id="a-raw"><i></i></label>
+        <p class="fine pad" id="a-note"></p>
+      </details>
+      <button id="a-bin" class="switch" hidden><span>最近删除 <small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div id="a-grid" class="archive photo-grid"></div>
+      <p id="a-empty" class="fine pad empty-note" hidden>还没有作品。<br>拍到的照片和视频会自动存在这里，也可以从手机里添加照片来修。</p>
+    </section>
+  </main>
+  <!-- Lightroom presets and LUTs: import from a file, remove imported ones -->
+  <div id="looks" class="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="looks-title">
+      <span class="label">Lightroom · LUT</span>
+      <h2 id="looks-title">导入预设和 LUT</h2>
+      <p class="fine">预设：Lightroom 的 .xmp、.lrtemplate，或带预设的 .dng。<br>LUT：.cube、.3dl、HaldCLUT 图片（.png），或 Lightroom 的配置文件（.xmp）。<br>装着它们的 .zip 可以直接选。导入后出现在滤镜里，只存在这台手机上。</p>
+      <p id="looks-note" class="sheet-note" role="status" hidden></p>
+      <ul id="looks-list" hidden></ul>
+      <div class="actions">
+        <button id="looks-close" class="btn line light">完成</button>
+        <button id="looks-pick" class="btn solid light">选择文件</button>
+      </div>
+      <input type="file" id="looks-file" multiple hidden>
+    </div>
+  </div>
+  <!-- 模块 (姿势参考, AI 修图, 证件照): built by modules.js -->
+  <div id="modules" class="sheet" hidden></div>
+  <!-- 怎么拍: the guide of the scene in use, built by scenes.js -->
+  <div id="scene-guide" class="sheet" hidden></div>
+  <!-- 快门: photos without touching the phone, the shutter sound: web/handsfree.js; 定时, 间隔拍摄: web/shoot.js -->
+  <div id="hands" class="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="hands-title">
+      <h2 id="hands-title">快门</h2>
+      <p class="fine sheet-lead">按住快门不放就是连拍，松开停下。</p>
+      <label class="switch"><span>声音拍照<small>拍一下手，或大声喊一声，倒数 2 秒</small></span><input type="checkbox" data-hands="sound"><i></i></label>
+      <label class="switch"><span>手势拍照<small>对着镜头张开手掌或比耶，倒数 3 秒</small></span><input type="checkbox" data-hands="gesture"><i></i></label>
+      <label class="switch"><span>笑容拍照<small>看着镜头笑一下就拍，几个人要都在笑</small></span><input type="checkbox" data-hands="smile"><i></i></label>
+      <label class="switch"><span>自动拍照<small id="hands-auto"></small></span><input type="checkbox" data-hands="auto"><i></i></label>
+      <div id="hands-drive"></div>
+      <div class="sounds"><span>快门声</span><div id="hands-sounds" role="radiogroup" aria-label="快门声，点一下试听"></div></div>
+      <p id="hands-note" class="sheet-note" role="status" hidden></p>
+      <div class="actions"><button id="hands-close" class="btn solid light">完成</button></div>
+    </div>
+  </div>
+  <!-- 设置 of the camera: its rows are made by web/camset.js -->
+  <div id="camset" class="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="camset-title">
+      <h2 id="camset-title">设置</h2>
+      <div id="camset-rows"></div>
+      <div class="actions"><button id="camset-close" class="btn solid light">完成</button></div>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

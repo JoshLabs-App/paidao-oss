@@ -1,0 +1,35 @@
+{
+  "name": "paidao",
+  "version": "0.3.0",
+  "private": true,
+  "description": "拍到 Paidao — pose-coaching camera. Core is dependency-free.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-guides.mjs && node --test test/*.test.js",
+    "accept": "node scripts/acceptance.mjs",
+    "walk": "node scripts/walk-phone.mjs && node scripts/walk-keep.mjs && node scripts/walk-lut.mjs && node scripts/walk-tune.mjs && node scripts/walk-shoot.mjs && node scripts/walk-batch.mjs && node scripts/walk-guide.mjs && node scripts/walk-hands.mjs && node scripts/walk-touch.mjs && node scripts/walk-album.mjs && node scripts/walk-days.mjs && node scripts/walk-video.mjs && node scripts/walk-makeover.mjs && node scripts/walk-portrait.mjs && node scripts/walk-pro.mjs && node scripts/walk-pro-app.mjs && node scripts/walk-heal.mjs && node scripts/walk-layout.mjs && node scripts/walk-scenes.mjs",
+    "walk:scenes": "node scripts/walk-scenes.mjs",
+    "walk:layout": "node scripts/walk-layout.mjs",
+    "walk:lut": "node scripts/walk-lut.mjs",
+    "walk:tune": "node scripts/walk-tune.mjs",
+    "walk:shoot": "node scripts/walk-shoot.mjs",
+    "walk:phone": "node scripts/walk-phone.mjs",
+    "walk:keep": "node scripts/walk-keep.mjs",
+    "walk:batch": "node scripts/walk-batch.mjs",
+    "walk:pro": "node scripts/walk-pro.mjs",
+    "walk:pro-app": "node scripts/walk-pro-app.mjs",
+    "walk:days": "node scripts/walk-days.mjs",
+    "walk:album": "node scripts/walk-album.mjs",
+    "walk:video": "node scripts/walk-video.mjs",
+    "walk:portrait": "node scripts/walk-portrait.mjs",
+    "walk:touch": "node scripts/walk-touch.mjs",
+    "walk:hands": "node scripts/walk-hands.mjs",
+    "walk:makeover": "node scripts/walk-makeover.mjs",
+    "serve": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "e2e:coco": "node scripts/e2e-coco.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

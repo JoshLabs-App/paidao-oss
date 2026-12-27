@@ -1,0 +1,12 @@
+{
+  // Same Worker as wrangler.jsonc, but with the web app embedded in the script
+  // (see scripts/build-inline-worker.mjs). MediaPipe and models load from their public CDNs.
+  "name": "paidao",
+  "main": "./dist-inline/worker.js",
+  "compatibility_date": "2026-12-01",
+  // AI 修图, the same as in wrangler.jsonc
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "Quota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Quota"] }],
+  "routes": [{ "pattern": "pd.joshlabs.app", "custom_domain": true }]
+}

@@ -1,0 +1,30 @@
+// 拍到 (Paidao) core — pure JavaScript, no dependencies, no camera access.
+// Input: body keypoints. Output: score, one tip, auto-shutter decision.
+export * from './joints.js';
+export * from './model.js';
+export * from './features.js';
+export * from './score.js';
+export * from './tips.js';
+export * from './framing.js';
+export * from './pair.js';
+export * from './coach.js';
+export * from './color.js';
+export { parseLrPreset } from './lrpreset.js';
+export { LOOK_GLSL, lookLutTexture, lookUniforms, lookBaseSize, compileLookSteps } from './lrlook.js';
+export { lookStats, STAT_SIDE } from './lrstats.js';
+export { LookFollower, lookDrift } from './lrfollow.js';
+export * from './handsfree.js';
+export * from './lens.js';
+export * from './procam.js';
+export * from './nativepro.js';
+export * from './illustrate.js';
+export { TEMPLATES, byId, CATEGORIES, compileTemplate, skeletonFor } from './templates/index.js';
+export { GUIDES, guideById, ANGLES, SCALES, MOVES, LENSES } from './templates/guides.js';
+export { CLASSICS, classicById } from './templates/moves.js';
+export * from './shotlist.js';
+export * from './scenes.js';
+export * from './diagram.js';
+export * from './aiphoto.js';
+export * from './idphoto.js';
+export * from './idspecs.js';
+export const VERSION = '0.3.0';

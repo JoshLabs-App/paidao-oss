@@ -1,0 +1,21 @@
+{
+  "note": "Lightroom presets that ship with the app. To add one: put the .xmp here and add a line. id: letters, digits, dashes.",
+  "presets": [
+    {
+      "id": "josh",
+      "file": "josh.xmp"
+    },
+    {
+      "id": "josh-1",
+      "file": "josh-1.xmp"
+    },
+    {
+      "id": "blue",
+      "file": "blue.xmp"
+    },
+    {
+      "id": "blue-dot",
+      "file": "blue-dot.xmp"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: ci
+# Open-source CI: push + PR (public repo, free minutes). No secrets used.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test test/*.test.js
+      - run: node scripts/acceptance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: acceptance, path: docs/ACCEPTANCE.md }
+  coco:
+    # 体检不是门禁：每晚 + 手动，不在 PR 上跑
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Download COCO 2017 keypoint annotations (CC BY 4.0)
+        run: |
+          curl -fsSL -o ann.zip http://images.cocodataset.org/annotations/annotations_trainval2017.zip
+          unzip -j ann.zip annotations/person_keypoints_val2017.json
+      - run: node scripts/e2e-coco.mjs person_keypoints_val2017.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: e2e-coco, path: docs/E2E-COCO.md }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same drawing as web/icon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#0d0d0c"
+        android:pathData="M14,0h36a14,14 0 0 1 14,14v36a14,14 0 0 1 -14,14h-36a14,14 0 0 1 -14,-14v-36a14,14 0 0 1 14,-14z" />
+    <path android:fillColor="#efebe3" android:fillType="evenOdd"
+        android:pathData="M16 20.5h6.2l3-4.7a2.5 2.5 0 0 1 2.1-1.1h9.4a2.5 2.5 0 0 1 2.1 1.1l3 4.7H48a5 5 0 0 1 5 5V45a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V25.5a5 5 0 0 1 5-5zM32 24.5a10.5 10.5 0 1 0 0 21a10.5 10.5 0 1 0 0-21z" />
+    <path android:fillColor="#c23b2b"
+        android:pathData="M25.5,35a6.5,6.5 0 1 0 13,0a6.5,6.5 0 1 0 -13,0z" />
+</vector>

@@ -1,0 +1,12 @@
+{
+  // 拍到 web: static files, plus one small service for AI 修图 (worker/). Photos leave the phone
+  // only when the user taps an AI template; nothing is stored.
+  "name": "paidao",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "Quota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Quota"] }],
+  "routes": [{ "pattern": "pd.joshlabs.app", "custom_domain": true }]
+}
